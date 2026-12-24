@@ -1,0 +1,14 @@
+services:
+  parakeet:
+    build: .
+    gpus: all
+    ports:
+      - "${BIND_IP:-127.0.0.1}:8790:8790"
+    environment:
+      DESKHOP_RELAY_URL: "${DESKHOP_RELAY_URL:-}"
+    volumes:
+      - models:/models
+    tmpfs:
+      - /tmp
+volumes:
+  models:

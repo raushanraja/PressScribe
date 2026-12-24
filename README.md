@@ -9,7 +9,13 @@ Hold the red button and speak. Release it, and the words appear where your curso
   <img src="docs/images/exploded.png" width="44%" alt="Exploded view showing the battery and ESP32-S3 under the removable lid.">
 </p>
 
-<p align="center"><a href="hardware/">Build the handheld</a> · <a href="software/">Explore the firmware</a> · <a href="#try-it-without-hardware">Try the demo</a> · <a href="docs/evidence.md">Codex evidence</a></p>
+<p align="center"><a href="hardware/">Build the handheld</a> · <a href="software/">Firmware</a> · <a href="software/parakeet/">Parakeet in Docker</a> · <a href="#try-it-without-hardware">Try the demo</a> · <a href="docs/evidence.md">Codex evidence</a></p>
+
+## How I use it with Codex
+
+I keep the cursor in the Codex prompt box, hold Mic and say **“Review the lid model and tell me where the wires might get pinched.”** When I release the button, Parakeet transcribes the prompt on my computer and DeskHop types it into Codex. I can correct the text before I press Enter to submit it.
+
+[Follow the Codex walkthrough](docs/codex.md) · [See the DeskHop Wi-Fi bridge](https://github.com/raushanraja/deskhop/blob/15c4f741a0214128449b37c2a62b32c8beaff63a/docs/esp32c3-wifi-bridge.md)
 
 ## A message from start to send
 
@@ -32,7 +38,11 @@ The important part is where the text lands. The app receives ordinary keyboard i
 
 **Under your thumb** — Enter, Up and Down travel over the same Wi-Fi connection as keyboard events. They skip speech recognition, so you can use them even when you aren’t dictating.
 
-> **What’s in this repository?** The hardware, firmware, tests and print files are here. The full setup above uses a separate Parakeet server and DeskHop bridge. The included [reference receiver](software/receiver/) displays events in a terminal and can transcribe with a local whisper.cpp model. It does not type into other apps. See [the integration notes](software/README.md#working-system-and-public-receiver) for the connection between the two.
+### Run it on your computer
+
+The [minimal Parakeet Docker backend](software/parakeet/) accepts the ESP32 stream and returns local transcripts. To type into Codex or another app, connect an HTTP keyboard relay and the [DeskHop bridge](docs/codex.md#what-connects-to-what). Keyboard forwarding is off by default. The relay, bridge firmware and model weights are separate.
+
+For a hardware check without an NVIDIA GPU, the [terminal receiver](software/receiver/) displays key events and audio duration. It can also use a local whisper.cpp model.
 
 ## Four buttons, nine configurable gestures
 

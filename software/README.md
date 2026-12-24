@@ -11,7 +11,7 @@ The working handheld sends two kinds of input over one connection. The receiving
 | Hold and release Mic | The gateway buffers 16 kHz mono audio for the utterance. NVIDIA NeMo runs `nvidia/parakeet-tdt-0.6b-v2` locally. The gateway returns a final transcript and forwards nonempty text to `/deskhop/send`. | Reports audio duration by default. With a local whisper.cpp model, it prints the transcript and returns a final frame. |
 | Navigation or editing | The gateway forwards a named key and modifiers to `/deskhop/key`. With the sender enabled, DeskHop delivers keyboard input to the focused app. | Prints the key and acknowledges accepted frames. It never changes the active app. |
 
-The Parakeet deployment, model weights and separate DeskHop bridge are outside this release. A compatible integration should handle the [wire protocol](#from-a-press-to-a-transcript) and keep text output opt-in. Wait for the transcript to appear before sending Enter. The application that has focus when input arrives will receive it.
+Choose the [minimal Parakeet Docker service](parakeet/) for local GPU transcription or the reference receiver below for terminal testing. Run only one on port 8790. Model weights, the desktop HTTP relay and the [DeskHop hardware](../docs/codex.md) are separate. A compatible integration should handle the [wire protocol](#from-a-press-to-a-transcript) and keep text output opt-in. Wait for the transcript to appear before sending Enter. The application that has focus when input arrives will receive it.
 
 ## Remap a key
 
@@ -21,7 +21,7 @@ Each physical control accepts `single`, `double` and `long`. A compatible server
 {"type":"config_set","config":{"buttons":{"11":{"double":"backspace"}}}}
 ```
 
-Send the same message with `escape` to restore the default. The included receiver has no configuration UI. For a fresh build you can also change the defaults in [config.c](firmware/main/app/config.c). Saved settings override those defaults.
+Send the same message with `escape` to restore the default. Neither included server sends configuration commands. For a fresh build you can also change the defaults in [config.c](firmware/main/app/config.c). Saved settings override those defaults.
 
 Supported actions are `up`, `down`, `left`, `right`, `enter`, `escape`, `tab`, `space`, `backspace`, `delete`, `home`, `end`, `page_up`, `page_down` and `none`. Other actions require firmware or receiver changes. The mic edges and the Enter + Down chord are independent of these mappings.
 

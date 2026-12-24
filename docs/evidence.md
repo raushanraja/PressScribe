@@ -38,6 +38,12 @@ The public CAD regeneration checked 276 assembly pairs, 66 side-test pairs, 55 E
 
 The original Wi-Fi build was flashed to an ESP32-S3, verified by the flashing tool and queried through the local backend. The builder reported the revised lid worked. The public edition removes local credentials and the original provisioning portal, redacts configuration reports, and supplies a small receiver instead of publishing the private desktop stack. The public image was built separately. No claim is made that this exact release was flashed or that a local speech model was benchmarked. The single-file demo is simulated.
 
+### Follow-up on main
+
+The builder uses the handheld to [dictate prompts into Codex](codex.md). The public [Docker service](../software/parakeet/) extracts just the push-to-talk and key-forwarding path from the original deployment. The branch containing the separate DeskHop Wi-Fi bridge was checked against its public documentation. The desktop HTTP relay is still external.
+
+The Compose configuration validated. Two isolated tests exercised phrase framing, the editing chord, disabled forwarding and timeout handling. In the existing local NeMo runtime, the extracted server loaded Parakeet TDT 0.6B v2 on an NVIDIA GPU and processed one second of synthetic silence offline. This checks GPU inference, not recognition accuracy. A clean image build and end-to-end typing through the new container remain unverified.
+
 ## 8. Automate
 
 The [Makefile](../Makefile) runs firmware compilation, host tests, the loopback test and browser checks. CAD verification is separate because it needs FreeCAD. The demo packer embeds its render so a downloaded HTML file needs no network.
