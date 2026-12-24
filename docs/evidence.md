@@ -2,7 +2,7 @@
 
 **I built a battery-powered voice keyboard that fits in one hand.** I wanted to dictate a prompt, fix a word and send it without reaching for my keyboard. The result is an ESP32-S3 handheld with a microphone, a dedicated push-to-talk button and three programmable keys.
 
-[Watch the physical device dictate and send a Codex prompt](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Demo.mp4) · [Inspect the hardware](https://github.com/raushanraja/PressScribe/tree/main/hardware/) · [Read the firmware](https://github.com/raushanraja/PressScribe/tree/main/software/firmware/)
+[Watch the physical device dictate and send a Codex prompt](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Film.mp4) · [Inspect the hardware](https://github.com/raushanraja/PressScribe/tree/main/hardware/) · [Read the firmware](https://github.com/raushanraja/PressScribe/tree/main/software/firmware/)
 
 **What I built with Codex.** I used Codex to design the enclosure in FreeCAD, generate the 3D files and fit tests, and update the ESP32-S3 firmware. I printed the parts, measured the fit, wired the microphone, battery and switches to the board, and tested the assembled device. I brought photos and measurements back to Codex to revise the parts that failed.
 
@@ -39,7 +39,7 @@ I connected the four switches and microphone to the ESP32-S3 and fitted the batt
 
 The public CAD regeneration checked 276 assembly pairs, 66 side-test pairs, 55 ESP-test pairs, 22 print meshes and 10 STLs. The public firmware passed 17 host tests including the [gesture tests](https://github.com/raushanraja/PressScribe/blob/main/software/firmware/host_tests/test_buttons.c) and both controller variants. The [receiver test](https://github.com/raushanraja/PressScribe/blob/main/software/receiver/test_receiver.py) sends one 40 ms silence frame and checks a valid chord and invalid modifier combination. The [browser test](https://github.com/raushanraja/PressScribe/blob/main/tools/test_demo.py) covers both press orders.
 
-**Physical demonstration.** The recording shows me dictating two phrases into the same Codex prompt and pressing Enter on the handheld. The close-ups are cropped frames from the recording. The automated chord checks are separate from this demonstration.
+**Physical demonstration.** The recording shows me dictating two phrases into the same Codex prompt and pressing Enter on the handheld. The 3D sequence uses the enclosure CAD and simplified component shapes. The live demo runs continuously, with zooms on the prompt and the surrounding conversation blurred. The automated chord checks are separate from this demonstration.
 
 ## 5. Review
 
