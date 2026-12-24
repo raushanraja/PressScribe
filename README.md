@@ -6,7 +6,7 @@ Hold the large mic button and speak. Release it, and the words appear where your
 
 ![PressScribe handheld with a dedicated microphone button and three keyboard controls](docs/images/demo-cover.jpg)
 
-https://github.com/user-attachments/assets/fde2ae71-73fc-4818-9434-4414ab0dea0f
+https://github.com/user-attachments/assets/e3247b25-4c58-4e4f-8fd5-1e683bedea97
 
 [Download the full-quality video](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Demo.mp4) · 1 min 43 sec
 
