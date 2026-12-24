@@ -4,9 +4,11 @@
 
 Hold the large mic button and speak. Release it, and the words appear where your cursor is. Three keys under the same thumb let you move through text, correct a word, or press Enter without reaching for the keyboard.
 
-[![Watch the PressScribe handheld demo](docs/images/demo-cover.jpg)](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Demo.mp4)
+![PressScribe handheld with a dedicated microphone button and three keyboard controls](docs/images/demo-cover.jpg)
 
-**[Watch the 1 min 43 sec hardware demo](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Demo.mp4)** · Two spoken phrases appear in Codex. I press Enter on the device to send them.
+https://github.com/user-attachments/assets/fde2ae71-73fc-4818-9434-4414ab0dea0f
+
+[Download the full-quality video](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Demo.mp4) · 1 min 43 sec
 
 ## What I built
 
