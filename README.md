@@ -1,48 +1,78 @@
 # PressScribe
 
-**A pocket-sized dictation remote you can correct a word with.** Hold the red mic key to speak. Release it to finish a phrase. Press Enter and Down together to take back the last word without reaching for a keyboard.
+**A battery-powered voice keyboard for the app you’re already using.**
 
-[Offline demo source](software/demo/) · [Build the hardware](hardware/) · [Run the firmware and receiver](software/) · [Codex evidence pack](docs/evidence.md)
+Hold the red button and speak. Release it, and the words appear where your cursor is. Three keys under the same thumb let you move through text, correct a word, or press Enter without reaching for the keyboard.
 
-![PressScribe with three navigation keys and a dedicated mic button](docs/images/demo.png)
+<p align="center">
+  <img src="docs/images/side_buttons.png" width="44%" alt="PressScribe from the control side. A larger red mic button sits beside three orange keyboard controls.">
+  <img src="docs/images/exploded.png" width="44%" alt="Exploded view showing the battery and ESP32-S3 under the removable lid.">
+</p>
 
-## Try it in 30 seconds
+<p align="center"><a href="hardware/">Build the handheld</a> · <a href="software/">Explore the firmware</a> · <a href="#try-it-without-hardware">Try the demo</a> · <a href="docs/evidence.md">Codex evidence</a></p>
 
-Download **PressScribe.html** from the latest GitHub Release, open it locally, and click **Enter + Down**. “Hello beautiful world” becomes “Hello beautiful ”. Reset the text and try J and L together outside the editor. Mic inserts a sample phrase. The demo uses no microphone, account, network or installation. From a checkout, open [software/demo/index.html](software/demo/index.html) in a browser or run `make demo` to bundle it.
+## A message from start to send
 
-## What the device does
+Imagine the cursor is already in a chat window.
 
-An ESP32-S3 reads an INMP441 microphone and four switches. It sends speech frames and key events over the same Wi-Fi WebSocket. The desktop side decides where the transcript and keys go.
+1. **Hold Mic** and say “I’ll be there at five”
+2. **Release Mic.** The computer transcribes the audio locally and types the message into the chat box. You can read it before sending.
+3. **Change your mind?** Press **Enter + Down** together to delete the last word, then dictate “six” instead.
+4. **Tap Enter** when you’re ready. In an editor, that same key starts a new line.
 
-| From the mic end | GPIO | Tap | Double | Hold |
+The important part is where the text lands. The app receives ordinary keyboard input, so it doesn’t need its own dictation feature or a PressScribe extension.
+
+## How it works
+
+![Audio travels over Wi-Fi to NVIDIA Parakeet. Key presses go directly to DeskHop. Both paths deliver keyboard input to the focused application.](docs/images/signal-flow.svg)
+
+**In your hand** — An ESP32-S3, an INMP441 digital microphone, a battery and four switches fit inside a 54 × 53.6 mm printed enclosure. Holding Mic starts capture on the handheld. It streams audio over Wi-Fi to the computer.
+
+**On the computer** — A local server runs NVIDIA Parakeet TDT 0.6B v2 on the GPU. When you release Mic, the server transcribes the recorded phrase and passes the text to the DeskHop keyboard bridge. The bridge types it into the focused window. The working setup keeps speech recognition on the local network.
+
+**Under your thumb** — Enter, Up and Down travel over the same Wi-Fi connection as keyboard events. They skip speech recognition, so you can use them even when you aren’t dictating.
+
+> **What’s in this repository?** The hardware, firmware, tests and print files are here. The full setup above uses a separate Parakeet server and DeskHop bridge. The included [reference receiver](software/receiver/) displays events in a terminal and can transcribe with a local whisper.cpp model. It does not type into other apps. See [the integration notes](software/README.md#working-system-and-public-receiver) for the connection between the two.
+
+## Four buttons, nine configurable gestures
+
+The red button stays dedicated to speech. Each orange key has a tap, double-tap and hold action. These are the defaults, starting from the mic end.
+
+| Physical order | GPIO | Tap | Double-tap | Hold |
 | --- | ---: | --- | --- | --- |
-| Mic | 2 | Press starts capture | Two push-to-talk cycles | Speak until release |
-| Enter | 11 | Enter | Escape | Space |
-| Up | 10 | ↑ | Page Up | Home |
-| Down | 9 | ↓ | Page Down | End |
+| 🔴 Mic | 2 | Press to start, release to finish | Two short recordings | Keep recording while held |
+| 🟠 Enter | 11 | Enter | Escape | Space |
+| 🟠 Up | 10 | ↑ | Page Up | Home |
+| 🟠 Down | 9 | ↓ | Page Down | End |
 
-**Enter + Down** within 150 ms sends Ctrl+Backspace once. Either press order works. Both switches must overlap. The host editor decides word boundaries. The shortcut is intended for Linux and Windows. Three quick mic releases restart the device.
+**Enter + Down** sends Ctrl+Backspace once. Press the two keys within 150 ms in either order and let them overlap. Holding them together won’t keep deleting. Word boundaries depend on the receiving app. Three rapid mic releases restart the device.
 
-The original prototype used a desktop keyboard relay. The included [reference receiver](software/receiver/) lets you inspect the messages safely in a terminal and optionally transcribe with your own local whisper.cpp model. It does not inject keys into your operating system. The [offline demo](software/demo/) shows editing behaviour without a board.
+For example, you can change double-tap Enter to Backspace for single-character corrections while keeping the two-key shortcut for whole words. [See the mapping example and supported actions](software/README.md#remap-a-key).
 
-## Inside the print
+## Try it without hardware
 
-| Assembly | Body | Reinforced lid |
-| --- | --- | --- |
-| ![Exploded enclosure](docs/images/exploded.png) | ![Mic grille, PCB steps and switch supports](docs/images/body_inside.png) | ![Lid interior with round sleeves](docs/images/lid.png) |
+Download **PressScribe.html** from the latest GitHub Release and open it locally. Click **Enter + Down**, or press **J + L** together outside the text box. Click **Mic** to insert sample text. This offline simulation demonstrates the controls without accessing a microphone or sending anything over the network.
 
-The final lid fits the existing body. The screw sleeves are wider, the openings start on layer one and the catches engage more deeply. Fit coupons let you check the USB port, reset travel and screws before spending material on a complete shell. Use [the individual P1S files](hardware/print/) and measure the mic switch before choosing its cap.
+[Open the demo source](software/demo/) or run `make demo` to build the single-file version.
 
-| First switch fit | A failed print that changed the workflow |
+<details>
+<summary>Preview the offline demo</summary>
+
+![Offline demo with editable scratchpad](docs/images/demo.png)
+
+</details>
+
+## From prototype to a working enclosure
+
+| Printed switch carrier | Early print with a lifted lid edge |
 | --- | --- |
-| <img src="docs/images/switch-prototype.jpg" width="320" alt="Three real switches seated on an early carrier"> | <img src="docs/images/adhesion-test.jpg" width="420" alt="Warped edge and detached small features on the textured build plate"> |
-| The switch measurement excludes its carrier. | Print the large flat pieces and tiny parts separately. |
+| <img src="docs/images/switch-prototype.jpg" width="300" alt="Three physical switches installed in an early white shell"> | <img src="docs/images/adhesion-test.jpg" width="400" alt="Lid edge separating from the textured print bed"> |
+| Measuring the switch separately from its carrier revealed why the caps were binding. | A failed small part could spoil the rest of a full plate. The print set now separates the parts. |
 
-## Reproduce the checks
+Four corner supports lift the ESP32 above its solder joints so the USB-C plug can seat. The microphone faces a grille in the body. Four catches and two reinforced screw sleeves hold the lid against the existing shell. The [build guide](hardware/) includes wiring, switch variants, test sections and [individual P1S projects](hardware/print/).
 
-- [Hardware](hardware/README.md) contains the bill of materials, wiring, print order and FreeCAD checks.
-- [Software](software/README.md) explains ESP-IDF 6.0, private settings, the receiver and protocol.
-- With the software prerequisites and Chromium installed, run `make check` at the repository root. It builds the Wi-Fi target, runs the C and WebSocket tests, and checks the standalone demo. It never flashes or prints.
-- [AGENTS.md](AGENTS.md) covers contribution boundaries. [Evidence](docs/evidence.md) distinguishes prototype results, release tests and work still requiring a physical check.
+## Verify the build
 
-Use a trusted LAN. Do not publish configured binaries, recordings or private settings. Start with USB power and dry-fit the enclosure before adding a cell.
+With the [software prerequisites](software/) and Chromium installed, run `make check` to build the Wi-Fi firmware, run the C and WebSocket tests and exercise the demo. [FreeCAD checks](hardware/README.md#rebuild-cad) cover the enclosure separately. Neither command starts a print or flashes a device.
+
+Read the [Codex evidence pack](docs/evidence.md) for design decisions, failures and test results, and [AGENTS.md](AGENTS.md) for contributor guidance.

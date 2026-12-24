@@ -1,6 +1,31 @@
 # Bring up the device
 
-## Receiver first
+## Working system and public receiver
+
+The working handheld sends two kinds of input over one connection. The receiving computer runs the speech model and handles keyboard output. The ESP32-S3 captures audio and detects gestures.
+
+![PressScribe system diagram](../docs/images/signal-flow.svg)
+
+| Input | Working Parakeet and DeskHop setup | Included reference receiver |
+| --- | --- | --- |
+| Hold and release Mic | The gateway buffers 16 kHz mono audio for the utterance. NVIDIA NeMo runs `nvidia/parakeet-tdt-0.6b-v2` locally. The gateway returns a final transcript and forwards nonempty text to `/deskhop/send`. | Reports audio duration by default. With a local whisper.cpp model, it prints the transcript and returns a final frame. |
+| Navigation or editing | The gateway forwards a named key and modifiers to `/deskhop/key`. With the sender enabled, DeskHop delivers keyboard input to the focused app. | Prints the key and acknowledges accepted frames. It never changes the active app. |
+
+The Parakeet deployment, model weights and separate DeskHop bridge are outside this release. A compatible integration should handle the [wire protocol](#from-a-press-to-a-transcript) and keep text output opt-in. Wait for the transcript to appear before sending Enter. The application that has focus when input arrives will receive it.
+
+## Remap a key
+
+Each physical control accepts `single`, `double` and `long`. A compatible server can send this partial configuration to the device on its existing WebSocket connection to change just the Enter key’s double tap:
+
+```json
+{"type":"config_set","config":{"buttons":{"11":{"double":"backspace"}}}}
+```
+
+Send the same message with `escape` to restore the default. The included receiver has no configuration UI. For a fresh build you can also change the defaults in [config.c](firmware/main/app/config.c). Saved settings override those defaults.
+
+Supported actions are `up`, `down`, `left`, `right`, `enter`, `escape`, `tab`, `space`, `backspace`, `delete`, `home`, `end`, `page_up`, `page_down` and `none`. Other actions require firmware or receiver changes. The mic edges and the Enter + Down chord are independent of these mappings.
+
+## Run the reference receiver
 
 From this directory use Python 3.11 or later. The reference receiver accepts push-to-talk and key frames. Its default is a loopback-only bench test. Use an isolated, trusted LAN for the physical prototype. The audio and events use plain WebSockets without authentication. Never expose this port to the internet.
 

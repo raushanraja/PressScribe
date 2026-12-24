@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="364" viewBox="0 0 1060 364" role="img" aria-labelledby="title desc">
+<title id="title">How PressScribe reaches the active app</title>
+<desc id="desc">Speech goes from the handheld through Wi-Fi to local NVIDIA Parakeet, then to the DeskHop keyboard bridge. Key events take the same Wi-Fi link but bypass speech recognition. Both paths reach the focused application.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#983224"/></marker>
+ <marker id="nav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006662"/></marker>
+ <style>text{font-family:DejaVu Sans,sans-serif;fill:#192e39}.cap{font-size:15px;letter-spacing:2px;font-weight:bold}.h{font-size:23px;font-weight:bold}.sub{font-size:18px}.speech{fill:#983224}.key{fill:#006662}.wire{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style>
+</defs>
+<rect width="1060" height="364" rx="20" fill="#f3f3ed"/>
+<g text-anchor="middle">
+<text class="cap" x="146" y="41">HANDHELD</text><text class="cap" x="536" y="41">LOCAL COMPUTER</text><text class="cap" x="899" y="41">KEYBOARD OUTPUT</text>
+<rect x="28" y="67" width="236" height="265" rx="20" fill="#20323e"/>
+<text x="146" y="108" class="h" style="fill:#fff">ESP32-S3</text>
+<g fill="#ff7962"><rect x="131" y="127" width="30" height="39" rx="15"/><path d="M122 149a24 24 0 0 0 48 0M146 173v10" stroke="#ff7962" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<text x="146" y="210" class="sub" style="fill:white">Hold to talk</text><path d="M54 229H238" stroke="#627580"/>
+<g fill="#ffb04d"><circle cx="96" cy="262" r="13"/><circle cx="146" cy="262" r="13"/><circle cx="196" cy="262" r="13"/></g>
+<text x="146" y="308" class="sub" style="fill:white">Enter · Up · Down</text>
+<path d="M264 148H401" class="wire" stroke="#983224" marker-end="url(#arrow)"/>
+<text x="333" y="116" class="sub speech">Audio</text><text x="333" y="182" class="sub">Wi-Fi</text>
+<rect x="410" y="78" width="253" height="126" rx="14" fill="#fce1d8"/>
+<text x="536" y="115" class="sub speech">NVIDIA</text><text x="536" y="147" class="h speech">Parakeet</text><text x="536" y="179" class="sub speech">Speech to text</text>
+<path d="M663 148H766" class="wire" stroke="#983224" marker-end="url(#arrow)"/><text x="714" y="127" class="sub speech">Text</text>
+<path d="M264 262H717Q735 262 735 244V214Q735 198 751 198H766" class="wire" stroke="#006662" marker-end="url(#nav)"/>
+<text x="500" y="250" class="sub key">Key events over Wi-Fi</text>
+<text x="500" y="299" class="sub key">No speech processing</text>
+<rect x="775" y="78" width="250" height="154" rx="14" fill="#d4e9e5"/>
+<text x="900" y="124" class="h">DeskHop</text><text x="900" y="154" class="sub">Keyboard bridge</text>
+<g stroke="#006662" stroke-width="3" fill="none"><rect x="860" y="172" width="80" height="40" rx="6"/><path d="M870 184h60M870 192h60" stroke-dasharray="6 5"/><path d="M884 201h32"/></g>
+<path d="M900 232V272" class="wire" stroke="#006662" marker-end="url(#nav)"/>
+<text x="900" y="308" class="h">Focused app</text>
+</g></svg>

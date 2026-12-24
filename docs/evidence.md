@@ -4,7 +4,9 @@ This is a retrospective of the prototype and a record of the public packaging wo
 
 ## 1. Understand
 
-Dictating a note leaves the user's hand on the microphone. Fixing a wrong final word usually sends it back to a keyboard. The acceptance test was to speak a short phrase, remove the last word in one action, and keep the mic ready. The physical order from the mic end is Mic, Enter, Up, Down.
+The goal was to dictate into the application already in focus and keep control of the next action. A separate transcription window would still leave the user copying text, returning to the app and reaching for the keyboard to edit or send. The builder put a dedicated microphone button and three programmable controls on one edge of a battery-powered remote.
+
+The working setup used local NVIDIA Parakeet for speech and the DeskHop bridge for keyboard output. We traced the two paths in the original gateway and relay code. The [architecture diagram](images/signal-flow.svg) distinguishes speech recognition from direct key input. One acceptance test was to dictate a phrase, remove its last word with Enter + Down and continue speaking without moving back to the keyboard.
 
 ## 2. Define
 
