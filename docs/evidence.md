@@ -2,7 +2,7 @@
 
 **I built a battery-powered voice keyboard that fits in one hand.** I wanted to dictate a prompt, fix a word and send it without reaching for my keyboard. The result is an ESP32-S3 handheld with a microphone, a dedicated push-to-talk button and three programmable keys.
 
-[Watch the physical device dictate and send a Codex prompt](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Film.mp4) · [Inspect the hardware](https://github.com/raushanraja/PressScribe/tree/main/hardware/) · [Read the firmware](https://github.com/raushanraja/PressScribe/tree/main/software/firmware/)
+[Watch the physical device dictate and send a Codex prompt](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Demo.mp4) · [Inspect the hardware](https://github.com/raushanraja/PressScribe/tree/main/hardware/) · [Read the firmware](https://github.com/raushanraja/PressScribe/tree/main/software/firmware/)
 
 **What I built with Codex.** I used Codex to design the enclosure in FreeCAD, generate the 3D files and fit tests, and update the ESP32-S3 firmware. I printed the parts, measured the fit, wired the microphone, battery and switches to the board, and tested the assembled device. I brought photos and measurements back to Codex to revise the parts that failed.
 
