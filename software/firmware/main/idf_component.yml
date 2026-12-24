@@ -1,0 +1,7 @@
+dependencies:
+  espressif/esp_websocket_client: "^1.4.0"
+  # IDF 6.0 removed the built-in json component; cJSON comes from the registry.
+  espressif/cjson: "^1.7.19"
+  # Device event log storage (LittleFS on the "logfs" partition); the IDF
+  # v6 storage example pins the same component.
+  joltwallet/littlefs: "^1.20.0"
