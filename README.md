@@ -2,7 +2,17 @@
 
 **A battery-powered voice keyboard for the app you’re already using.**
 
-Hold the red button and speak. Release it, and the words appear where your cursor is. Three keys under the same thumb let you move through text, correct a word, or press Enter without reaching for the keyboard.
+Hold the large mic button and speak. Release it, and the words appear where your cursor is. Three keys under the same thumb let you move through text, correct a word, or press Enter without reaching for the keyboard.
+
+[![Watch the PressScribe handheld demo](docs/images/demo-cover.jpg)](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Demo.mp4)
+
+**[Watch the 84-second hardware demo](https://github.com/raushanraja/PressScribe/releases/download/v1.0.0/PressScribe-Demo.mp4)** · Two spoken phrases appear in Codex. I press Enter on the device to send them.
+
+## What I built
+
+I used Codex to design the enclosure in FreeCAD, generate printable parts and revise the ESP32-S3 firmware. I printed and fitted the parts, wired the microphone, battery and four switches, and tested the handheld. A lifted lid edge, blocked USB-C port and broken screw sleeve all led to design changes.
+
+My existing Parakeet server and DeskHop bridge handle transcription and typing. I’ve included their connection details and a minimal server example as references for anyone rebuilding the handheld.
 
 <p align="center">
   <img src="docs/images/side_buttons.png" width="44%" alt="PressScribe from the control side. A larger red mic button sits beside three orange keyboard controls.">
