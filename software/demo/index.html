@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PressScribe • Button lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#202b33;font:17px/1.5 system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:4vh 5vw}header,footer,.bar{display:flex;justify-content:space-between;align-items:center;gap:14px}header{padding-bottom:18px;border-bottom:2px solid}.logo{font:bold 27px system-ui;letter-spacing:-1.4px}.logo:before{content:"";display:inline-block;width:16px;height:22px;background:#d84432;border-radius:9px;margin:0 9px -2px 0}small,footer,label,output{font:600 12px/1.5 monospace;letter-spacing:1.1px;text-transform:uppercase}section{display:grid;grid-template-columns:43% 1fr;align-items:center;gap:6%;padding:6vh 0}h1{font:normal clamp(38px,5vw,66px)/1.04 Georgia,serif;letter-spacing:-2px;margin:0 0 18px}p{margin:10px 0 20px}img{display:block;width:100%;max-height:380px;object-fit:contain;mix-blend-mode:multiply}button{cursor:pointer;border:1px solid #24323b;color:inherit;font:inherit;border-radius:9px;padding:12px 14px;background:white;box-shadow:0 3px #24323b;touch-action:manipulation}button:active,button.on{transform:translateY(3px);box-shadow:none;background:#ffcb82}button:focus-visible,textarea:focus{outline:3px solid #237ca3;outline-offset:3px}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.keys button{padding:14px 0;font-weight:700}.keys button:first-child{background:#bf3629;color:white}.keys button:first-child.on{background:#862b2b}textarea{width:100%;border:1px solid #9aa5aa;background:#fffefa;font:26px/1.45 Georgia,serif;resize:vertical;padding:17px;margin:8px 0;color:inherit;border-radius:5px}#reset{font:14px system-ui;padding:5px 9px;border:0;box-shadow:none;background:transparent;text-decoration:underline}#combo{background:#223540;color:white;border:0;box-shadow:none;width:100%;font-weight:bold;margin:8px 0 13px}output{display:block;color:#225d54;min-height:36px}footer{border-top:1px solid #99a5a8;padding-top:18px;font-size:11px}.hint{color:#475560;font-size:14px;margin-top:18px}kbd{border:1px solid #9ca4a5;border-radius:4px;padding:1px 5px}@media(max-width:740px){main{padding:20px}section{display:flex;flex-direction:column;gap:28px;padding:22px 0}article{width:100%}img{height:185px}footer{align-items:flex-start}small{font-size:10px}h1{font-size:39px}}
+</style>
+<main>
+<header><span class="logo">PressScribe</span><small>Offline demo &nbsp; / &nbsp; 01</small></header>
+<section>
+<article>
+<img src="../../docs/images/side_buttons.png" alt="Gray handheld enclosure with three orange navigation keys and a larger red mic key">
+<div class="keys"><button id="mic">Mic</button><button id="enter">Enter</button><button id="up">↑ Up</button><button id="down">↓ Down</button></div>
+<p class="hint">Try the four controls or use <kbd>M</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> outside the editor. Press J and L together within 150 ms.</p>
+</article>
+<article>
+<h1>Say it.<br>Undo a word.</h1>
+<p>Try deleting “world” with one chord. Tap Mic to insert a sample phrase, then correct it again.</p>
+<div class="bar"><label for="pad">Scratchpad</label><button id="reset">Reset text</button></div>
+<textarea id="pad" spellcheck="false" rows="3">Hello beautiful world</textarea>
+<button id="combo">Enter + Down &nbsp; · &nbsp; Delete one word</button>
+<output aria-live="polite" id="status">Ready for a correction</output>
+</article>
+</section>
+<footer><span>Simulated input · No microphone access</span><span>Local only · No uploads</span></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id),pad=get('pad'),statusLine=get('status');
+const keys={m:'mic',j:'enter',k:'up',l:'down'},active=new Map();
+function reset(){
+ pad.value=pad.defaultValue;
+ pad.setSelectionRange(pad.value.length,pad.value.length);
+ statusLine.textContent='Ready for a correction';
+}
+function write(text,start=pad.selectionStart){
+ pad.setRangeText(text,start,pad.selectionEnd,'end');
+}
+function erase(){
+ const end=pad.selectionStart;
+ const start=end===pad.selectionEnd?pad.value.slice(0,end).replace(/\S+\s*$/,'').length:end;
+ write('',start);
+ statusLine.textContent=start===end&&end===0?'Start of note':'Ctrl + Backspace · One correction';
+}
+function action(id){
+ if(id==='mic'){write((pad.selectionStart&&!/\s/.test(pad.value[pad.selectionStart-1])?' ':'')+'A short sample phrase');statusLine.textContent='Mic · Sample inserted';return}
+ if(id==='enter'){write('\n');statusLine.textContent='Enter · New line';return}
+ const text=pad.value,c=pad.selectionStart;
+ const row=text.slice(0,c).split('\n').length-1,lines=text.split('\n');
+ const start=i=>lines.slice(0,i).reduce((n,s)=>n+s.length+1,0);
+ const next=row+(id==='up'?-1:1);
+ const target=next<0?0:next>=lines.length?text.length:start(next)+Math.min(c-start(row),lines[next].length);
+ pad.setSelectionRange(target,target);pad.focus();pad.blur();
+ statusLine.textContent=id+' · Cursor at character '+target;
+}
+function press(id){
+ if(active.has(id))return;
+ const token={time:performance.now(),used:false};
+ active.set(id,token);get(id).classList.add('on');
+ const a=active.get('enter'),b=active.get('down');
+ if((id==='enter'||id==='down')&&a&&b&&!a.used&&!b.used&&!active.has('up')&&Math.abs(a.time-b.time)<=150){
+  a.used=b.used=true;erase();
+ }
+}
+function release(id,cancel=false){
+ const token=active.get(id);active.delete(id);get(id).classList.remove('on');
+ if(token&&!token.used&&!cancel)action(id);
+}
+for(const id of Object.values(keys)){
+ const el=get(id);
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);press(id)};
+ el.onpointerup=()=>release(id);
+ el.onpointercancel=()=>release(id,true);
+ el.onclick=e=>{if(e.detail===0&&e.pointerType!=='touch')action(id)};
+}
+window.onkeydown=e=>{
+ const id=keys[e.key.toLowerCase()];
+ if(!id||e.target===pad||e.ctrlKey||e.altKey||e.metaKey)return;
+ e.preventDefault();if(!e.repeat)press(id);
+};
+window.onkeyup=e=>{const id=keys[e.key.toLowerCase()];if(id)release(id)};
+window.onblur=()=>{for(const id of active.keys())release(id,true)};
+get('combo').onclick=erase;get('reset').onclick=reset;reset();
+</script>
+</html>
